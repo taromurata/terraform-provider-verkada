@@ -1,0 +1,2020 @@
+{
+  "source_url": "https://apidocs.verkada.com/llms.txt",
+  "total_count": 142,
+  "typed_count": 96,
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/token",
+      "operation_id": "postLoginApiKeyViewV2",
+      "summary": "Get API Token",
+      "doc_url": "https://apidocs.verkada.com/reference/postloginapikeyviewv2.md",
+      "covered_by": "provider auth"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/access_groups",
+      "operation_id": "getAccessGroupsListViewV2",
+      "summary": "List Access Groups",
+      "doc_url": "https://apidocs.verkada.com/reference/getaccessgroupslistviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_access_groups"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/access_groups",
+      "operation_id": "postAccessGroupsListViewV2",
+      "summary": "Create Access Group",
+      "doc_url": "https://apidocs.verkada.com/reference/postaccessgroupslistviewv2.md",
+      "request_fields": [
+        "name"
+      ],
+      "covered_by": "resource verkada_access_group"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/access_groups/{group_id}",
+      "operation_id": "deleteAccessGroupViewV2",
+      "summary": "Delete Access Group",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteaccessgroupviewv2.md",
+      "path_params": [
+        "group_id"
+      ],
+      "covered_by": "resource verkada_access_group"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/access_groups/{group_id}",
+      "operation_id": "getAccessGroupViewV2",
+      "summary": "Get Access Group",
+      "doc_url": "https://apidocs.verkada.com/reference/getaccessgroupviewv2.md",
+      "path_params": [
+        "group_id"
+      ],
+      "covered_by": "resource verkada_access_group"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/access_groups/{group_id}/users",
+      "operation_id": "postAccessGroupUsersViewV2",
+      "summary": "Add Users to Access Group",
+      "doc_url": "https://apidocs.verkada.com/reference/postaccessgroupusersviewv2.md",
+      "path_params": [
+        "group_id"
+      ],
+      "request_fields": [
+        "user_ids"
+      ],
+      "covered_by": "resource verkada_access_group"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/access_groups/{group_id}/users/{user_id}",
+      "operation_id": "deleteAccessGroupUserViewV2",
+      "summary": "Remove User from Access Group",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteaccessgroupuserviewv2.md",
+      "path_params": [
+        "group_id",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_group"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/access/access_groups/{group_id}/users/{user_id}",
+      "operation_id": "putAccessGroupUserViewV2",
+      "summary": "Add User to Access Group",
+      "doc_url": "https://apidocs.verkada.com/reference/putaccessgroupuserviewv2.md",
+      "path_params": [
+        "group_id",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_group"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/access_levels",
+      "operation_id": "getAccessLevelsListViewV2",
+      "summary": "List Access Levels",
+      "doc_url": "https://apidocs.verkada.com/reference/getaccesslevelslistviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_access_levels"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/access_levels",
+      "operation_id": "postAccessLevelsListViewV2",
+      "summary": "Create Access Level",
+      "doc_url": "https://apidocs.verkada.com/reference/postaccesslevelslistviewv2.md",
+      "request_fields": [
+        "access_groups",
+        "access_schedule_events",
+        "doors",
+        "name",
+        "sites"
+      ],
+      "covered_by": "resource verkada_access_level"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/access_levels/{access_level_id}",
+      "operation_id": "deleteAccessLevelViewV2",
+      "summary": "Delete Access Level",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteaccesslevelviewv2.md",
+      "path_params": [
+        "access_level_id"
+      ],
+      "covered_by": "resource verkada_access_level"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/access_levels/{access_level_id}",
+      "operation_id": "getAccessLevelViewV2",
+      "summary": "Get Access Level",
+      "doc_url": "https://apidocs.verkada.com/reference/getaccesslevelviewv2.md",
+      "path_params": [
+        "access_level_id"
+      ],
+      "covered_by": "resource verkada_access_level"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/access/access_levels/{access_level_id}",
+      "operation_id": "patchAccessLevelViewV2",
+      "summary": "Update Access Level",
+      "doc_url": "https://apidocs.verkada.com/reference/patchaccesslevelviewv2.md",
+      "path_params": [
+        "access_level_id"
+      ],
+      "request_fields": [
+        "access_groups",
+        "doors",
+        "name",
+        "sites"
+      ],
+      "covered_by": "resource verkada_access_level"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/access_levels/{access_level_id}/access_schedule_events",
+      "operation_id": "postAccessScheduleEventsViewV2",
+      "summary": "Create Access Schedule Event",
+      "doc_url": "https://apidocs.verkada.com/reference/postaccessscheduleeventsviewv2.md",
+      "path_params": [
+        "access_level_id"
+      ],
+      "request_fields": [
+        "door_status",
+        "end_time",
+        "recurrence_rule",
+        "start_time"
+      ],
+      "covered_by": "resource verkada_access_schedule_event"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/access_levels/{access_level_id}/access_schedule_events/{event_id}",
+      "operation_id": "deleteAccessScheduleEventViewV2",
+      "summary": "Delete Access Schedule Event",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteaccessscheduleeventviewv2.md",
+      "path_params": [
+        "access_level_id",
+        "event_id"
+      ],
+      "covered_by": "resource verkada_access_schedule_event"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/access_levels/{access_level_id}/access_schedule_events/{event_id}",
+      "operation_id": "getAccessScheduleEventViewV2",
+      "summary": "Get Access Schedule Event",
+      "doc_url": "https://apidocs.verkada.com/reference/getaccessscheduleeventviewv2.md",
+      "path_params": [
+        "access_level_id",
+        "event_id"
+      ],
+      "covered_by": "resource verkada_access_schedule_event"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/access/access_levels/{access_level_id}/access_schedule_events/{event_id}",
+      "operation_id": "patchAccessScheduleEventViewV2",
+      "summary": "Update Access Schedule Event",
+      "doc_url": "https://apidocs.verkada.com/reference/patchaccessscheduleeventviewv2.md",
+      "path_params": [
+        "access_level_id",
+        "event_id"
+      ],
+      "request_fields": [
+        "door_status",
+        "end_time",
+        "recurrence_rule",
+        "start_time"
+      ],
+      "covered_by": "resource verkada_access_schedule_event"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/credentials/cards",
+      "operation_id": "postCardsCollectionViewV2",
+      "summary": "Add Card to User",
+      "doc_url": "https://apidocs.verkada.com/reference/postcardscollectionviewv2.md",
+      "request_fields": [
+        "active",
+        "card_number",
+        "card_number_hex",
+        "external_id",
+        "facility_code",
+        "type",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_card"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/credentials/cards/{card_id}",
+      "operation_id": "deleteCardsItemViewV2",
+      "summary": "Delete Access Card",
+      "doc_url": "https://apidocs.verkada.com/reference/deletecardsitemviewv2.md",
+      "path_params": [
+        "card_id"
+      ],
+      "query_params": [
+        "external_id",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_card"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/credentials/license_plates",
+      "operation_id": "postLicensePlatesCollectionViewV2",
+      "summary": "Add License Plate to User",
+      "doc_url": "https://apidocs.verkada.com/reference/postlicenseplatescollectionviewv2.md",
+      "request_fields": [
+        "active",
+        "external_id",
+        "license_plate_number",
+        "name",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_license_plate"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/credentials/license_plates/{plate_id}",
+      "operation_id": "deleteLicensePlatesItemViewV2",
+      "summary": "Delete License Plate",
+      "doc_url": "https://apidocs.verkada.com/reference/deletelicenseplatesitemviewv2.md",
+      "path_params": [
+        "plate_id"
+      ],
+      "query_params": [
+        "external_id",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_license_plate"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/access/credentials/license_plates/{plate_id}",
+      "operation_id": "patchLicensePlatesItemViewV2",
+      "summary": "Update License Plate State",
+      "doc_url": "https://apidocs.verkada.com/reference/patchlicenseplatesitemviewv2.md",
+      "path_params": [
+        "plate_id"
+      ],
+      "request_fields": [
+        "active",
+        "external_id",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_license_plate"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/credentials/mfa_codes",
+      "operation_id": "postMFACodeCollectionViewV2",
+      "summary": "Add MFA Code to User",
+      "doc_url": "https://apidocs.verkada.com/reference/postmfacodecollectionviewv2.md",
+      "request_fields": [
+        "code",
+        "external_id",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_mfa_code"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/credentials/mfa_codes/{code}",
+      "operation_id": "deleteMFACodeItemViewV2",
+      "summary": "Delete MFA Code from User",
+      "doc_url": "https://apidocs.verkada.com/reference/deletemfacodeitemviewv2.md",
+      "path_params": [
+        "code"
+      ],
+      "query_params": [
+        "external_id",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_mfa_code"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/doors",
+      "operation_id": "getAccessDoorsViewV2",
+      "summary": "Get Doors",
+      "doc_url": "https://apidocs.verkada.com/reference/getaccessdoorsviewv2.md",
+      "query_params": [
+        "cursor",
+        "door_ids",
+        "limit",
+        "site_ids"
+      ],
+      "covered_by": "data verkada_access_doors"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/doors/{door_id}/admin_unlock",
+      "operation_id": "postAdminUnlockViewV2",
+      "summary": "Unlock Door as Admin",
+      "doc_url": "https://apidocs.verkada.com/reference/postadminunlockviewv2.md",
+      "path_params": [
+        "door_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/doors/{door_id}/user_unlock",
+      "operation_id": "postUserUnlockViewV2",
+      "summary": "Unlock Door as User",
+      "doc_url": "https://apidocs.verkada.com/reference/postuserunlockviewv2.md",
+      "path_params": [
+        "door_id"
+      ],
+      "request_fields": [
+        "external_id",
+        "user_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/exception_calendars",
+      "operation_id": "getExceptionCalendarsViewV2",
+      "summary": "List Exception Calendars",
+      "doc_url": "https://apidocs.verkada.com/reference/getexceptioncalendarsviewv2.md",
+      "query_params": [
+        "cursor",
+        "last_updated_after",
+        "limit"
+      ],
+      "covered_by": "data verkada_exception_calendars"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/exception_calendars",
+      "operation_id": "postExceptionCalendarsViewV2",
+      "summary": "Create an Exception Calendar",
+      "doc_url": "https://apidocs.verkada.com/reference/postexceptioncalendarsviewv2.md",
+      "request_fields": [
+        "doors",
+        "exceptions",
+        "name"
+      ],
+      "covered_by": "resource verkada_exception_calendar"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/exception_calendars/{calendar_id}",
+      "operation_id": "deleteExceptionCalendarViewV2",
+      "summary": "Delete an Exception Calendar",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteexceptioncalendarviewv2.md",
+      "path_params": [
+        "calendar_id"
+      ],
+      "covered_by": "resource verkada_exception_calendar"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/exception_calendars/{calendar_id}",
+      "operation_id": "getExceptionCalendarViewV2",
+      "summary": "Get an Exception Calendar",
+      "doc_url": "https://apidocs.verkada.com/reference/getexceptioncalendarviewv2.md",
+      "path_params": [
+        "calendar_id"
+      ],
+      "covered_by": "resource verkada_exception_calendar"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/access/exception_calendars/{calendar_id}",
+      "operation_id": "putExceptionCalendarViewV2",
+      "summary": "Replace an Exception Calendar",
+      "doc_url": "https://apidocs.verkada.com/reference/putexceptioncalendarviewv2.md",
+      "path_params": [
+        "calendar_id"
+      ],
+      "request_fields": [
+        "doors",
+        "exceptions",
+        "name"
+      ],
+      "covered_by": "resource verkada_exception_calendar"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/exception_calendars/{calendar_id}/exceptions",
+      "operation_id": "postExceptionCalendarExceptionsViewV2",
+      "summary": "Add Exception to Door Exception Calendar",
+      "doc_url": "https://apidocs.verkada.com/reference/postexceptioncalendarexceptionsviewv2.md",
+      "path_params": [
+        "calendar_id"
+      ],
+      "request_fields": [
+        "all_day_default",
+        "date",
+        "door_status",
+        "double_badge",
+        "double_badge_group_ids",
+        "end_time",
+        "first_person_in",
+        "first_person_in_group_ids",
+        "recurrence_rule",
+        "start_time"
+      ],
+      "covered_by": "resource verkada_exception_calendar_exception"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/exception_calendars/{calendar_id}/exceptions/{exception_id}",
+      "operation_id": "deleteExceptionCalendarExceptionViewV2",
+      "summary": "Delete Exception on Door Exception Calendar",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteexceptioncalendarexceptionviewv2.md",
+      "path_params": [
+        "calendar_id",
+        "exception_id"
+      ],
+      "covered_by": "resource verkada_exception_calendar_exception"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/exception_calendars/{calendar_id}/exceptions/{exception_id}",
+      "operation_id": "getExceptionCalendarExceptionViewV2",
+      "summary": "Get Exception on Door Exception Calendar",
+      "doc_url": "https://apidocs.verkada.com/reference/getexceptioncalendarexceptionviewv2.md",
+      "path_params": [
+        "calendar_id",
+        "exception_id"
+      ],
+      "covered_by": "resource verkada_exception_calendar_exception"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/access/exception_calendars/{calendar_id}/exceptions/{exception_id}",
+      "operation_id": "putExceptionCalendarExceptionViewV2",
+      "summary": "Update Exception on Door Exception Calendar",
+      "doc_url": "https://apidocs.verkada.com/reference/putexceptioncalendarexceptionviewv2.md",
+      "path_params": [
+        "calendar_id",
+        "exception_id"
+      ],
+      "request_fields": [
+        "all_day_default",
+        "date",
+        "door_status",
+        "double_badge",
+        "double_badge_group_ids",
+        "end_time",
+        "first_person_in",
+        "first_person_in_group_ids",
+        "recurrence_rule",
+        "start_time"
+      ],
+      "covered_by": "resource verkada_exception_calendar_exception"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/external_users/{external_id}/credentials/qr_codes",
+      "operation_id": "deleteQRCodeExternalUserViewV2",
+      "summary": "Delete QR Code from User",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteqrcodeexternaluserviewv2.md",
+      "path_params": [
+        "external_id"
+      ],
+      "query_params": [
+        "card_number",
+        "card_number_hex",
+        "encoding_type",
+        "facility_code",
+        "qr_code"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/access/external_users/{external_id}/credentials/qr_codes",
+      "operation_id": "patchQRCodeExternalUserViewV2",
+      "summary": "Update QR Code Activation State",
+      "doc_url": "https://apidocs.verkada.com/reference/patchqrcodeexternaluserviewv2.md",
+      "path_params": [
+        "external_id"
+      ],
+      "query_params": [
+        "card_number",
+        "card_number_hex",
+        "encoding_type",
+        "facility_code",
+        "qr_code"
+      ],
+      "request_fields": [
+        "activation_state",
+        "active"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/external_users/{external_id}/credentials/qr_codes",
+      "operation_id": "postQRCodeExternalUserViewV2",
+      "summary": "Add QR Code to User",
+      "doc_url": "https://apidocs.verkada.com/reference/postqrcodeexternaluserviewv2.md",
+      "path_params": [
+        "external_id"
+      ],
+      "request_fields": [
+        "activation_state",
+        "active",
+        "card_number",
+        "card_number_hex",
+        "encoding_type",
+        "facility_code",
+        "qr_code"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/external_users/{external_id}/face_unlock",
+      "operation_id": "deleteFaceUnlockDisableExternalUserViewV2",
+      "summary": "Disable Face Unlock",
+      "doc_url": "https://apidocs.verkada.com/reference/deletefaceunlockdisableexternaluserviewv2.md",
+      "path_params": [
+        "external_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/external_users/{external_id}/face_unlock/copy_user_photo",
+      "operation_id": "postFaceUnlockCopyUserPhotoExternalUserViewV2",
+      "summary": "Enable Face Unlock with Profile Photo",
+      "doc_url": "https://apidocs.verkada.com/reference/postfaceunlockcopyuserphotoexternaluserviewv2.md",
+      "path_params": [
+        "external_id"
+      ],
+      "request_fields": [
+        "overwrite"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/external_users/{external_id}/face_unlock/invite",
+      "operation_id": "postFaceUnlockInviteExternalUserViewV2",
+      "summary": "Enable Face Unlock with Mobile Enrollment Invitation",
+      "doc_url": "https://apidocs.verkada.com/reference/postfaceunlockinviteexternaluserviewv2.md",
+      "path_params": [
+        "external_id"
+      ],
+      "request_fields": [
+        "invitation_methods"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/external_users/{external_id}/face_unlock/upload_photo",
+      "operation_id": "postFaceUnlockUploadPhotoExternalUserViewV2",
+      "summary": "Enable Face Unlock with Uploaded Photo",
+      "doc_url": "https://apidocs.verkada.com/reference/postfaceunlockuploadphotoexternaluserviewv2.md",
+      "path_params": [
+        "external_id"
+      ],
+      "request_fields": [
+        "overwrite"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/scenarios",
+      "operation_id": "getScenariosListViewV2",
+      "summary": "List Access Scenarios",
+      "doc_url": "https://apidocs.verkada.com/reference/getscenarioslistviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit",
+        "scenario_ids",
+        "scenario_types",
+        "site_ids"
+      ],
+      "covered_by": "data verkada_access_scenarios"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/scenarios/{scenario_id}/activate",
+      "operation_id": "postScenariosActivateViewV2",
+      "summary": "Activate Access Scenario",
+      "doc_url": "https://apidocs.verkada.com/reference/postscenariosactivateviewv2.md",
+      "path_params": [
+        "scenario_id"
+      ],
+      "covered_by": "resource verkada_access_scenario_state"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/scenarios/{scenario_id}/release",
+      "operation_id": "postScenariosReleaseViewV2",
+      "summary": "Release Access Scenario",
+      "doc_url": "https://apidocs.verkada.com/reference/postscenariosreleaseviewv2.md",
+      "path_params": [
+        "scenario_id"
+      ],
+      "covered_by": "resource verkada_access_scenario_state"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/user/pass/sdk_token",
+      "operation_id": "postCreateSdkTokenViewV2",
+      "summary": "Create Pass App SDK Token",
+      "doc_url": "https://apidocs.verkada.com/reference/postcreatesdktokenviewv2.md",
+      "request_fields": [
+        "code_challenge",
+        "user_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/users",
+      "operation_id": "getAccessUsersListViewV2",
+      "summary": "List Access Users",
+      "doc_url": "https://apidocs.verkada.com/reference/getaccessuserslistviewv2.md",
+      "query_params": [
+        "cursor",
+        "include_visitors",
+        "limit"
+      ],
+      "covered_by": "data verkada_access_users"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/users/{user_id}",
+      "operation_id": "getAccessUserSingleViewV2",
+      "summary": "Get Access User",
+      "doc_url": "https://apidocs.verkada.com/reference/getaccessusersingleviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_user"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/access/users/{user_id}",
+      "operation_id": "patchAccessUserSingleViewV2",
+      "summary": "Update Access User Date Range",
+      "doc_url": "https://apidocs.verkada.com/reference/patchaccessusersingleviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "request_fields": [
+        "end_date",
+        "start_date"
+      ],
+      "covered_by": "resource verkada_access_user"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/access/users/{user_id}/ble",
+      "operation_id": "putBleViewV2",
+      "summary": "Set BLE Unlock State for Access User",
+      "doc_url": "https://apidocs.verkada.com/reference/putbleviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "request_fields": [
+        "active"
+      ],
+      "covered_by": "resource verkada_access_user"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/users/{user_id}/credentials/qr_codes",
+      "operation_id": "deleteQRCodeUserViewV2",
+      "summary": "Delete QR Code from User",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteqrcodeuserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "query_params": [
+        "card_number",
+        "card_number_hex",
+        "encoding_type",
+        "facility_code",
+        "qr_code"
+      ],
+      "covered_by": "resource verkada_access_qr_code"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/access/users/{user_id}/credentials/qr_codes",
+      "operation_id": "patchQRCodeUserViewV2",
+      "summary": "Update QR Code Activation State",
+      "doc_url": "https://apidocs.verkada.com/reference/patchqrcodeuserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "query_params": [
+        "card_number",
+        "card_number_hex",
+        "encoding_type",
+        "facility_code",
+        "qr_code"
+      ],
+      "request_fields": [
+        "activation_state",
+        "active"
+      ],
+      "covered_by": "resource verkada_access_qr_code"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/users/{user_id}/credentials/qr_codes",
+      "operation_id": "postQRCodeUserViewV2",
+      "summary": "Add QR Code to User",
+      "doc_url": "https://apidocs.verkada.com/reference/postqrcodeuserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "request_fields": [
+        "activation_state",
+        "active",
+        "card_number",
+        "card_number_hex",
+        "encoding_type",
+        "facility_code",
+        "qr_code"
+      ],
+      "covered_by": "resource verkada_access_qr_code"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/users/{user_id}/entry_code",
+      "operation_id": "deleteEntryCodeUserViewV2",
+      "summary": "Remove Entry Code for User",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteentrycodeuserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "covered_by": "resource verkada_access_user"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/access/users/{user_id}/entry_code",
+      "operation_id": "putEntryCodeUserViewV2",
+      "summary": "Set Entry Code for User",
+      "doc_url": "https://apidocs.verkada.com/reference/putentrycodeuserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "request_fields": [
+        "entry_code",
+        "override"
+      ],
+      "covered_by": "resource verkada_access_user"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/users/{user_id}/face_unlock",
+      "operation_id": "deleteFaceUnlockDisableUserViewV2",
+      "summary": "Disable Face Unlock",
+      "doc_url": "https://apidocs.verkada.com/reference/deletefaceunlockdisableuserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/users/{user_id}/face_unlock/copy_user_photo",
+      "operation_id": "postFaceUnlockCopyUserPhotoUserViewV2",
+      "summary": "Enable Face Unlock with Profile Photo",
+      "doc_url": "https://apidocs.verkada.com/reference/postfaceunlockcopyuserphotouserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "request_fields": [
+        "overwrite"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/users/{user_id}/face_unlock/invite",
+      "operation_id": "postFaceUnlockInviteUserViewV2",
+      "summary": "Enable Face Unlock with Mobile Enrollment Invitation",
+      "doc_url": "https://apidocs.verkada.com/reference/postfaceunlockinviteuserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "request_fields": [
+        "invitation_methods"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/users/{user_id}/face_unlock/upload_photo",
+      "operation_id": "postFaceUnlockUploadPhotoUserViewV2",
+      "summary": "Enable Face Unlock with Uploaded Photo",
+      "doc_url": "https://apidocs.verkada.com/reference/postfaceunlockuploadphotouserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "request_fields": [
+        "overwrite"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/access/users/{user_id}/pass/invitations",
+      "operation_id": "postPassInviteViewV2",
+      "summary": "Send a Pass app invitation to a user.",
+      "doc_url": "https://apidocs.verkada.com/reference/postpassinviteviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "request_fields": [
+        "invitation_methods"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/access/users/{user_id}/profile_photo",
+      "operation_id": "deleteProfilePhotoUserViewV2",
+      "summary": "Delete Profile Photo",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteprofilephotouserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/access/users/{user_id}/profile_photo",
+      "operation_id": "getProfilePhotoUserViewV2",
+      "summary": "Get Profile Photo",
+      "doc_url": "https://apidocs.verkada.com/reference/getprofilephotouserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "query_params": [
+        "original"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/access/users/{user_id}/profile_photo",
+      "operation_id": "putProfilePhotoUserViewV2",
+      "summary": "Upload Profile Photo",
+      "doc_url": "https://apidocs.verkada.com/reference/putprofilephotouserviewv2.md",
+      "path_params": [
+        "user_id"
+      ],
+      "query_params": [
+        "overwrite"
+      ],
+      "request_fields": [
+        "file"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/analytics/cameras/{camera_id}/mqtt_configs",
+      "operation_id": "getOccupancyTrendsMQTTConfigViewV2",
+      "summary": "Get Object Position MQTT Config",
+      "doc_url": "https://apidocs.verkada.com/reference/getoccupancytrendsmqttconfigviewv2-1.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "covered_by": "resource verkada_camera_mqtt_config"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/analytics/cameras/{camera_id}/mqtt_configs",
+      "operation_id": "putOccupancyTrendsMQTTConfigViewV2",
+      "summary": "Set Object Position MQTT Config",
+      "doc_url": "https://apidocs.verkada.com/reference/putoccupancytrendsmqttconfigviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "request_fields": [
+        "broker_cert",
+        "broker_host_port",
+        "client_password",
+        "client_username"
+      ],
+      "covered_by": "resource verkada_camera_mqtt_config"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/analytics/operational_dashboard",
+      "operation_id": "getListDashboardsViewV2",
+      "summary": "Get All Operational Dashboards",
+      "doc_url": "https://apidocs.verkada.com/reference/getlistdashboardsviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_operational_dashboards"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/analytics/operational_dashboard/{dashboard_id}/occupancy_trends",
+      "operation_id": "getDashboardOccupancyTrendsViewV2",
+      "summary": "Get Dashboard Occupancy Trend Data",
+      "doc_url": "https://apidocs.verkada.com/reference/getdashboardoccupancytrendsviewv2.md",
+      "path_params": [
+        "dashboard_id"
+      ],
+      "query_params": [
+        "end_time",
+        "interval",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/analytics/operational_dashboard/{dashboard_id}/widget_trends/query",
+      "operation_id": "postDashboardWidgetTrendsView",
+      "summary": "Get Dashboard Widget Trend Data",
+      "doc_url": "https://apidocs.verkada.com/reference/postdashboardwidgettrendsview.md",
+      "path_params": [
+        "dashboard_id"
+      ],
+      "request_fields": [
+        "end_time",
+        "interval",
+        "site_ids",
+        "start_time",
+        "widget_ids",
+        "widget_types"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras",
+      "operation_id": "getCameraInfoViewV2",
+      "summary": "Get Camera Data",
+      "doc_url": "https://apidocs.verkada.com/reference/getcamerainfoviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit",
+        "site_id"
+      ],
+      "covered_by": "data verkada_cameras"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/footage/link",
+      "operation_id": "getHistoryUrlViewV2",
+      "summary": "Get Link to Footage",
+      "doc_url": "https://apidocs.verkada.com/reference/gethistoryurlviewv2.md",
+      "query_params": [
+        "camera_id",
+        "timestamp"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/footage/stream/{key}",
+      "operation_id": "getFootageStreamViewV2",
+      "summary": "Stream Footage (Live or Historical)",
+      "doc_url": "https://apidocs.verkada.com/reference/getfootagestreamviewv2.md",
+      "path_params": [
+        "key"
+      ],
+      "query_params": [
+        "bucket",
+        "byte_range",
+        "camera",
+        "camera_id",
+        "codec",
+        "data_location",
+        "end_time",
+        "file",
+        "init",
+        "init_byte_range",
+        "iv",
+        "jwt",
+        "key_name",
+        "offset",
+        "org_id",
+        "prefetch",
+        "resolution",
+        "source",
+        "source_encrypted",
+        "start_time",
+        "start_ts",
+        "stream_id",
+        "transcode",
+        "ts",
+        "type"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/footage/thumbnails",
+      "operation_id": "getThumbnailImageViewV2",
+      "summary": "Get Thumbnail Image",
+      "doc_url": "https://apidocs.verkada.com/reference/getthumbnailimageviewv2.md",
+      "query_params": [
+        "camera_id",
+        "end_time",
+        "resolution",
+        "start_time",
+        "timestamp"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/footage/thumbnails/link",
+      "operation_id": "getThumbnailLinkViewV2",
+      "summary": "Get Thumbnail Link",
+      "doc_url": "https://apidocs.verkada.com/reference/getthumbnaillinkviewv2.md",
+      "query_params": [
+        "camera_id",
+        "end_time",
+        "expiry",
+        "start_time",
+        "timestamp"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/footage/token",
+      "operation_id": "getFootageTokenViewV2",
+      "summary": "Get Streaming Token",
+      "doc_url": "https://apidocs.verkada.com/reference/getfootagetokenviewv2.md",
+      "query_params": [
+        "exclude_accessible_resources"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/helix/event_types",
+      "operation_id": "getVideoTaggingEventTypesViewV2",
+      "summary": "Get List of Helix Event Types",
+      "doc_url": "https://apidocs.verkada.com/reference/getvideotaggingeventtypesviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit",
+        "name"
+      ],
+      "covered_by": "data verkada_helix_event_types"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/cameras/helix/event_types",
+      "operation_id": "postVideoTaggingEventTypesViewV2",
+      "summary": "Create a Helix Event Type",
+      "doc_url": "https://apidocs.verkada.com/reference/postvideotaggingeventtypesviewv2.md",
+      "request_fields": [
+        "event_schema",
+        "name"
+      ],
+      "covered_by": "resource verkada_helix_event_type"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/cameras/helix/event_types/{event_type_uid}",
+      "operation_id": "deleteVideoTaggingEventTypeViewV2",
+      "summary": "Delete a Helix Event Type",
+      "doc_url": "https://apidocs.verkada.com/reference/deletevideotaggingeventtypeviewv2.md",
+      "path_params": [
+        "event_type_uid"
+      ],
+      "covered_by": "resource verkada_helix_event_type"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/helix/event_types/{event_type_uid}",
+      "operation_id": "getVideoTaggingEventTypeViewV2",
+      "summary": "Get a Helix Event Type",
+      "doc_url": "https://apidocs.verkada.com/reference/getvideotaggingeventtypeviewv2.md",
+      "path_params": [
+        "event_type_uid"
+      ],
+      "covered_by": "resource verkada_helix_event_type"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/cameras/helix/event_types/{event_type_uid}",
+      "operation_id": "patchVideoTaggingEventTypeViewV2",
+      "summary": "Update a Helix Event Type",
+      "doc_url": "https://apidocs.verkada.com/reference/patchvideotaggingeventtypeviewv2.md",
+      "path_params": [
+        "event_type_uid"
+      ],
+      "request_fields": [
+        "event_schema",
+        "name"
+      ],
+      "covered_by": "resource verkada_helix_event_type"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/cameras/helix/events",
+      "operation_id": "postVideoTaggingEventsViewV2",
+      "summary": "Create a Helix Event",
+      "doc_url": "https://apidocs.verkada.com/reference/postvideotaggingeventsviewv2.md",
+      "request_fields": [
+        "attributes",
+        "camera_id",
+        "event_type_uid",
+        "flagged",
+        "occurred_at"
+      ],
+      "covered_by": "resource verkada_helix_event"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/cameras/helix/events/batch",
+      "operation_id": "postVideoTaggingEventBatchViewV2",
+      "summary": "Create Helix Events in Batch",
+      "doc_url": "https://apidocs.verkada.com/reference/postvideotaggingeventbatchviewv2.md",
+      "request_fields": [
+        "items"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/cameras/helix/events/query",
+      "operation_id": "postVideoTaggingEventSearchViewV2",
+      "summary": "Search Helix Events",
+      "doc_url": "https://apidocs.verkada.com/reference/postvideotaggingeventsearchviewv2.md",
+      "request_fields": [
+        "attribute_filters",
+        "camera_ids",
+        "cursor",
+        "end_time",
+        "event_type_uid",
+        "flagged",
+        "keywords",
+        "limit",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/cameras/helix/events/{event_id}",
+      "operation_id": "deleteVideoTaggingEventViewV2",
+      "summary": "Delete a Helix Event",
+      "doc_url": "https://apidocs.verkada.com/reference/deletevideotaggingeventviewv2.md",
+      "path_params": [
+        "event_id"
+      ],
+      "covered_by": "resource verkada_helix_event"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/helix/events/{event_id}",
+      "operation_id": "getVideoTaggingEventViewV2",
+      "summary": "Get a Helix Event",
+      "doc_url": "https://apidocs.verkada.com/reference/getvideotaggingeventviewv2.md",
+      "path_params": [
+        "event_id"
+      ],
+      "covered_by": "resource verkada_helix_event"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/cameras/helix/events/{event_id}",
+      "operation_id": "patchVideoTaggingEventViewV2",
+      "summary": "Update a Helix Event",
+      "doc_url": "https://apidocs.verkada.com/reference/patchvideotaggingeventviewv2.md",
+      "path_params": [
+        "event_id"
+      ],
+      "request_fields": [
+        "attributes",
+        "flagged"
+      ],
+      "covered_by": "resource verkada_helix_event"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/lpr/license_plates_of_interest",
+      "operation_id": "getLicensePlateOfInterestCollectionViewV2",
+      "summary": "Get All License Plates of Interest",
+      "doc_url": "https://apidocs.verkada.com/reference/getlicenseplateofinterestcollectionviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_lpr_plates_of_interest"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/cameras/lpr/license_plates_of_interest/{license_plate}",
+      "operation_id": "deleteLicensePlateOfInterestItemViewV2",
+      "summary": "Delete a License Plate of Interest",
+      "doc_url": "https://apidocs.verkada.com/reference/deletelicenseplateofinterestitemviewv2.md",
+      "path_params": [
+        "license_plate"
+      ],
+      "covered_by": "resource verkada_lpr_license_plate_of_interest"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/cameras/lpr/license_plates_of_interest/{license_plate}",
+      "operation_id": "patchLicensePlateOfInterestItemViewV2",
+      "summary": "Update a License Plate of Interest",
+      "doc_url": "https://apidocs.verkada.com/reference/patchlicenseplateofinterestitemviewv2.md",
+      "path_params": [
+        "license_plate"
+      ],
+      "request_fields": [
+        "description"
+      ],
+      "covered_by": "resource verkada_lpr_license_plate_of_interest"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/lpr/zones",
+      "operation_id": "getLPRZoneViewV2",
+      "summary": "Get All LPR Zones",
+      "doc_url": "https://apidocs.verkada.com/reference/getlprzoneviewv2-1.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_lpr_zones"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/lpr/zones/{zone_id}/metrics",
+      "operation_id": "getLPRZoneMetricsViewV2",
+      "summary": "Get LPR Zone Metrics",
+      "doc_url": "https://apidocs.verkada.com/reference/getlprzonemetricsviewv2-1.md",
+      "path_params": [
+        "zone_id"
+      ],
+      "query_params": [
+        "end_time",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/lpr/zones/{zone_id}/records",
+      "operation_id": "getLPRZoneRecordsViewV2",
+      "summary": "Get LPR Zone Records",
+      "doc_url": "https://apidocs.verkada.com/reference/getlprzonerecordsviewv2-1.md",
+      "path_params": [
+        "zone_id"
+      ],
+      "query_params": [
+        "cursor",
+        "end_time",
+        "limit",
+        "start_time",
+        "vehicle_status"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/occupancy_trends",
+      "operation_id": "getOccupancyTrendsCamerasViewV2",
+      "summary": "Get Occupancy Trends Cameras",
+      "doc_url": "https://apidocs.verkada.com/reference/getoccupancytrendscamerasviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_occupancy_trends_cameras"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/cameras/people/people_list/{list_id}",
+      "operation_id": "deletePeopleListViewV2",
+      "summary": "Delete a People List",
+      "doc_url": "https://apidocs.verkada.com/reference/deletepeoplelistviewv2.md",
+      "path_params": [
+        "list_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/people/people_lists",
+      "operation_id": "getPeopleListViewV2",
+      "summary": "Get People Lists",
+      "doc_url": "https://apidocs.verkada.com/reference/getpeoplelistviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_people_lists"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/people/persons_of_interest",
+      "operation_id": "getPersonOfInterestCollectionViewV2",
+      "summary": "Get All Person of Interest",
+      "doc_url": "https://apidocs.verkada.com/reference/getpersonofinterestcollectionviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_persons_of_interest"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/cameras/people/persons_of_interest/{person_id}",
+      "operation_id": "deletePersonOfInterestItemViewV2",
+      "summary": "Delete a Person of Interest",
+      "doc_url": "https://apidocs.verkada.com/reference/deletepersonofinterestitemviewv2.md",
+      "path_params": [
+        "person_id"
+      ],
+      "covered_by": "resource verkada_person_of_interest"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/cameras/people/persons_of_interest/{person_id}",
+      "operation_id": "patchPersonOfInterestItemViewV2",
+      "summary": "Update a Person of Interest",
+      "doc_url": "https://apidocs.verkada.com/reference/patchpersonofinterestitemviewv2.md",
+      "path_params": [
+        "person_id"
+      ],
+      "request_fields": [
+        "label"
+      ],
+      "covered_by": "resource verkada_person_of_interest"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/cameras/people/smart_list/{list_id}",
+      "operation_id": "deleteSmartListViewV2",
+      "summary": "Delete a Smart List",
+      "doc_url": "https://apidocs.verkada.com/reference/deletesmartlistviewv2.md",
+      "path_params": [
+        "list_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/people/smart_lists",
+      "operation_id": "getSmartListViewV2",
+      "summary": "Get Smart Lists",
+      "doc_url": "https://apidocs.verkada.com/reference/getsmartlistviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_smart_lists"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/sites",
+      "operation_id": "getCameraSitesViewV2",
+      "summary": "Get Camera Sites",
+      "doc_url": "https://apidocs.verkada.com/reference/getcamerasitesviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_camera_sites"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/{camera_id}/analytics/max_object_counts",
+      "operation_id": "getMaxObjectCountsViewV2",
+      "summary": "Get Max People/Vehicle Counts",
+      "doc_url": "https://apidocs.verkada.com/reference/getmaxobjectcountsviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "query_params": [
+        "end_time",
+        "search_zones",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/{camera_id}/analytics/object_counts",
+      "operation_id": "getObjectCountsViewV2",
+      "summary": "Get People/Vehicle Counts",
+      "doc_url": "https://apidocs.verkada.com/reference/getobjectcountsviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "query_params": [
+        "cursor",
+        "end_time",
+        "limit",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/{camera_id}/audio",
+      "operation_id": "getCameraAudioViewV2",
+      "summary": "Get Camera Audio Status",
+      "doc_url": "https://apidocs.verkada.com/reference/getcameraaudioviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "covered_by": "resource verkada_camera_audio"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/cameras/{camera_id}/audio",
+      "operation_id": "postCameraAudioViewV2",
+      "summary": "Update Camera Audio Status",
+      "doc_url": "https://apidocs.verkada.com/reference/postcameraaudioviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "request_fields": [
+        "enabled"
+      ],
+      "covered_by": "resource verkada_camera_audio"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/{camera_id}/cloud_backup/settings",
+      "operation_id": "getCloudBackupViewV2",
+      "summary": "Get Cloud Backup Settings",
+      "doc_url": "https://apidocs.verkada.com/reference/getcloudbackupviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "covered_by": "resource verkada_camera_cloud_backup"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/cameras/{camera_id}/cloud_backup/settings",
+      "operation_id": "patchCloudBackupViewV2",
+      "summary": "Update Cloud Backup Settings",
+      "doc_url": "https://apidocs.verkada.com/reference/patchcloudbackupviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "request_fields": [
+        "backup_days",
+        "backup_window",
+        "enabled",
+        "upload_window",
+        "video_quality",
+        "video_to_upload"
+      ],
+      "covered_by": "resource verkada_camera_cloud_backup"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/cameras/{camera_id}/cloud_backup/settings",
+      "operation_id": "putCloudBackupViewV2",
+      "summary": "Replace Cloud Backup Settings",
+      "doc_url": "https://apidocs.verkada.com/reference/putcloudbackupviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "request_fields": [
+        "backup_days",
+        "backup_window",
+        "enabled",
+        "upload_window",
+        "video_quality",
+        "video_to_upload"
+      ],
+      "covered_by": "resource verkada_camera_cloud_backup"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/{camera_id}/footage/thumbnails/latest",
+      "operation_id": "getThumbnailLatestViewV2",
+      "summary": "Get Latest Thumbnail Image",
+      "doc_url": "https://apidocs.verkada.com/reference/getthumbnaillatestviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "query_params": [
+        "resolution"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/{camera_id}/lpr/images",
+      "operation_id": "getLPRImagesViewV2",
+      "summary": "Get License Plate Detection Images",
+      "doc_url": "https://apidocs.verkada.com/reference/getlprimagesviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "query_params": [
+        "cursor",
+        "end_time",
+        "license_plate",
+        "limit",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/{camera_id}/lpr/{license_plate}/timestamps",
+      "operation_id": "getLPRTimestampsViewV2",
+      "summary": "Get Timestamps for a License Plate",
+      "doc_url": "https://apidocs.verkada.com/reference/getlprtimestampsviewv2.md",
+      "path_params": [
+        "camera_id",
+        "license_plate"
+      ],
+      "query_params": [
+        "cursor",
+        "end_time",
+        "limit",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/{camera_id}/occupancy_trends",
+      "operation_id": "getOccupancyTrendsViewV2",
+      "summary": "Get Occupancy Trend Data",
+      "doc_url": "https://apidocs.verkada.com/reference/getoccupancytrendsviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "query_params": [
+        "end_time",
+        "interval",
+        "preset_id",
+        "start_time",
+        "type"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/{camera_id}/occupancy_trends/lines",
+      "operation_id": "getOccupancyTrendsLinesViewV2",
+      "summary": "Get Occupancy Trends Lines",
+      "doc_url": "https://apidocs.verkada.com/reference/getoccupancytrendslinesviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "covered_by": "data verkada_occupancy_trends_cameras"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/cameras/{camera_id}/ptz/position",
+      "operation_id": "postCameraPtzPositionViewV2",
+      "summary": "Move Camera to PTZ Preset",
+      "doc_url": "https://apidocs.verkada.com/reference/postcameraptzpositionviewv2-1.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "request_fields": [
+        "preset_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/cameras/{camera_id}/ptz/presets",
+      "operation_id": "getCameraPtzPresetsViewV2",
+      "summary": "Get PTZ Presets",
+      "doc_url": "https://apidocs.verkada.com/reference/getcameraptzpresetsviewv2.md",
+      "path_params": [
+        "camera_id"
+      ],
+      "covered_by": "data verkada_camera_ptz_presets"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/core/audit_logs",
+      "operation_id": "getAuditLogsViewV2",
+      "summary": "Get Audit Logs",
+      "doc_url": "https://apidocs.verkada.com/reference/getauditlogsviewv2.md",
+      "query_params": [
+        "cursor",
+        "end_time",
+        "limit",
+        "start_time",
+        "use_processed_timestamp"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/core/users",
+      "operation_id": "deleteUserViewV2",
+      "summary": "Delete User",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteuserviewv2.md",
+      "query_params": [
+        "external_id",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_user"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/core/users",
+      "operation_id": "getUserViewV2",
+      "summary": "Get User",
+      "doc_url": "https://apidocs.verkada.com/reference/getuserviewv2.md",
+      "query_params": [
+        "external_id",
+        "user_id"
+      ],
+      "covered_by": "resource verkada_user"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/core/users",
+      "operation_id": "patchUserViewV2",
+      "summary": "Update User",
+      "doc_url": "https://apidocs.verkada.com/reference/patchuserviewv2.md",
+      "query_params": [
+        "external_id",
+        "user_id"
+      ],
+      "request_fields": [
+        "company_name",
+        "department",
+        "department_id",
+        "email",
+        "employee_id",
+        "employee_title",
+        "employee_type",
+        "external_id",
+        "first_name",
+        "last_name",
+        "middle_name",
+        "phone"
+      ],
+      "covered_by": "resource verkada_user"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/core/users",
+      "operation_id": "postUserViewV2",
+      "summary": "Create User",
+      "doc_url": "https://apidocs.verkada.com/reference/postuserviewv2.md",
+      "request_fields": [
+        "company_name",
+        "department",
+        "department_id",
+        "email",
+        "employee_id",
+        "employee_title",
+        "employee_type",
+        "external_id",
+        "first_name",
+        "last_name",
+        "middle_name",
+        "phone"
+      ],
+      "covered_by": "resource verkada_user"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/environment/alerts",
+      "operation_id": "getSensorAlertsViewV2",
+      "summary": "Get Sensor Alerts",
+      "doc_url": "https://apidocs.verkada.com/reference/getsensoralertsviewv2.md",
+      "query_params": [
+        "cursor",
+        "device_ids",
+        "end_time",
+        "fields",
+        "limit",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/environment/sensors",
+      "operation_id": "getSensorListViewV2",
+      "summary": "List Sensors",
+      "doc_url": "https://apidocs.verkada.com/reference/getsensorlistviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_environment_sensors"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/environment/sensors/{device_id}/data",
+      "operation_id": "getSensorDataViewV2",
+      "summary": "Get Sensor Data",
+      "doc_url": "https://apidocs.verkada.com/reference/getsensordataviewv2.md",
+      "path_params": [
+        "device_id"
+      ],
+      "query_params": [
+        "cursor",
+        "end_time",
+        "fields",
+        "interval",
+        "limit",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/events",
+      "operation_id": "getEventsViewV2",
+      "summary": "Get Events",
+      "doc_url": "https://apidocs.verkada.com/reference/geteventsviewv2.md",
+      "query_params": [
+        "cursor",
+        "device_ids",
+        "end_time",
+        "event_types",
+        "limit",
+        "product_types",
+        "site_ids",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/guest/approved_lists",
+      "operation_id": "getApprovedListsViewV2",
+      "summary": "Get Approved Lists",
+      "doc_url": "https://apidocs.verkada.com/reference/getapprovedlistsviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit",
+        "site_id"
+      ],
+      "covered_by": "data verkada_guest_approved_lists"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/guest/approved_lists/add",
+      "operation_id": "patchApprovedListAddViewV2",
+      "summary": "Add People to Approved Lists",
+      "doc_url": "https://apidocs.verkada.com/reference/patchapprovedlistaddviewv2.md",
+      "request_fields": [
+        "people"
+      ],
+      "covered_by": "resource verkada_guest_approved_list_member"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/guest/approved_lists/remove",
+      "operation_id": "patchApprovedListRemoveViewV2",
+      "summary": "Remove People from Approved Lists",
+      "doc_url": "https://apidocs.verkada.com/reference/patchapprovedlistremoveviewv2.md",
+      "request_fields": [
+        "people"
+      ],
+      "covered_by": "resource verkada_guest_approved_list_member"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/guest/approved_lists/{approved_list_id}",
+      "operation_id": "getApprovedListMembersViewV2",
+      "summary": "Get Approved List Members",
+      "doc_url": "https://apidocs.verkada.com/reference/getapprovedlistmembersviewv2.md",
+      "path_params": [
+        "approved_list_id"
+      ],
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "resource verkada_guest_approved_list_member"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/guest/approved_lists/{approved_list_id}/reset",
+      "operation_id": "patchApprovedListResetViewV2",
+      "summary": "Reset Approved List",
+      "doc_url": "https://apidocs.verkada.com/reference/patchapprovedlistresetviewv2.md",
+      "path_params": [
+        "approved_list_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/guest/deny_lists",
+      "operation_id": "deleteDenyListViewV2",
+      "summary": "Delete a Guest Deny List",
+      "doc_url": "https://apidocs.verkada.com/reference/deletedenylistviewv2.md",
+      "query_params": [
+        "site_id"
+      ],
+      "covered_by": "resource verkada_guest_deny_list"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/guest/deny_lists",
+      "operation_id": "getDenyListViewV2",
+      "summary": "Get Guest Deny List",
+      "doc_url": "https://apidocs.verkada.com/reference/getdenylistviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit",
+        "site_id"
+      ],
+      "covered_by": "resource verkada_guest_deny_list"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/guest/deny_lists",
+      "operation_id": "postDenyListViewV2",
+      "summary": "Upload a Guest Deny List",
+      "doc_url": "https://apidocs.verkada.com/reference/postdenylistviewv2.md",
+      "request_fields": [
+        "file",
+        "site_id"
+      ],
+      "covered_by": "resource verkada_guest_deny_list"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/guest/guest_events",
+      "operation_id": "getGuestEventViewV2",
+      "summary": "Get Guest Events for a Site",
+      "doc_url": "https://apidocs.verkada.com/reference/getguesteventviewv2.md",
+      "query_params": [
+        "cursor",
+        "end_time",
+        "limit",
+        "site_id",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/guest/guest_events",
+      "operation_id": "postGuestEventViewV2",
+      "summary": "Create a Guest Event",
+      "doc_url": "https://apidocs.verkada.com/reference/postguesteventviewv2.md",
+      "request_fields": [
+        "event_address",
+        "event_description",
+        "event_name",
+        "event_times",
+        "guest_type_id",
+        "host_id",
+        "invitees",
+        "rsvp_enabled",
+        "site_id",
+        "walk_in_enabled"
+      ],
+      "covered_by": "resource verkada_guest_event"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v2/guest/guest_events/{guest_event_id}",
+      "operation_id": "deleteGuestSingleEventViewV2",
+      "summary": "Delete Event",
+      "doc_url": "https://apidocs.verkada.com/reference/deleteguestsingleeventviewv2.md",
+      "path_params": [
+        "guest_event_id"
+      ],
+      "covered_by": "resource verkada_guest_event"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/guest/guest_events/{guest_event_id}",
+      "operation_id": "getGuestSingleEventViewV2",
+      "summary": "Get Guest Event by ID",
+      "doc_url": "https://apidocs.verkada.com/reference/getguestsingleeventviewv2.md",
+      "path_params": [
+        "guest_event_id"
+      ],
+      "covered_by": "resource verkada_guest_event"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/guest/guest_types",
+      "operation_id": "getGuestTypeViewV2",
+      "summary": "Get Guest Types for a Site",
+      "doc_url": "https://apidocs.verkada.com/reference/getguesttypeviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit",
+        "site_id"
+      ],
+      "covered_by": "data verkada_guest_types"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/guest/hosts",
+      "operation_id": "getHostViewV2",
+      "summary": "Get Hosts for a Site",
+      "doc_url": "https://apidocs.verkada.com/reference/gethostviewv2.md",
+      "query_params": [
+        "cursor",
+        "email",
+        "limit",
+        "site_id"
+      ],
+      "covered_by": "data verkada_guest_hosts"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/guest/sites",
+      "operation_id": "getSiteViewV2",
+      "summary": "Get Guest Sites",
+      "doc_url": "https://apidocs.verkada.com/reference/getsiteviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_guest_sites"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/guest/visits",
+      "operation_id": "getGuestVisitViewV2",
+      "summary": "Get Guest Visits",
+      "doc_url": "https://apidocs.verkada.com/reference/getguestvisitviewv2.md",
+      "query_params": [
+        "cursor",
+        "end_time",
+        "limit",
+        "site_id",
+        "start_time"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/guest/visits/{visit_id}/check_out",
+      "operation_id": "postGuestVisitCheckOutViewV2",
+      "summary": "Check Out a Guest Visit",
+      "doc_url": "https://apidocs.verkada.com/reference/postguestvisitcheckoutviewv2.md",
+      "path_params": [
+        "visit_id"
+      ],
+      "covered_by": "generic (verkada_api_resource / verkada_api_request)"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/viewing_stations",
+      "operation_id": "getViewingStationDevicesViewV2",
+      "summary": "Get Viewing Station Devices",
+      "doc_url": "https://apidocs.verkada.com/reference/getviewingstationdevicesviewv2.md",
+      "query_params": [
+        "cursor",
+        "limit"
+      ],
+      "covered_by": "data verkada_viewing_stations"
+    }
+  ]
+}

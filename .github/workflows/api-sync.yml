@@ -1,0 +1,47 @@
+name: Sync Verkada OpenAPI Spec
+
+on:
+  schedule:
+    # Run every Monday at 09:00 UTC to detect new Verkada Command API endpoints & schema changes
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Crawl apidocs.verkada.com & update catalog
+        run: |
+          go run ./cmd/verkada-gen -out .
+          gofmt -s -w internal/client/catalog_gen.go
+
+      - name: Verify build & vet
+        run: |
+          go vet ./...
+          go build .
+
+      - name: Open Pull Request if Verkada API changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(openapi): sync Verkada Command API catalog & coverage matrix"
+          title: "chore(openapi): sync Verkada Command API updates"
+          body: |
+            Automated sync against `https://apidocs.verkada.com/llms.txt`.
+
+            Review the diff in `openapi/verkada-catalog.json` and `openapi/COVERAGE.md` for newly added Verkada Command endpoints or schema changes.
+            All newly discovered endpoints are already usable on Day 0 via `verkada_api_resource` and `data "verkada_api_request"`.
+          branch: chore/verkada-openapi-sync
+          delete-branch: true

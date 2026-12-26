@@ -6,108 +6,85 @@ Community Terraform provider for managing **Verkada Command** organization confi
 
 - **Terraform Registry source**: `taromurata/verkada` (`registry.terraform.io/taromurata/verkada`)
 - **Plugin Protocol**: Terraform Plugin Framework (Protocol v6)
-- **Authentication**: Automatic `POST /token` exchange using your scoped Verkada Command API key (with 25-minute token caching and optional dedicated Camera Audio API key)
+- **Authentication**: Automatic `POST /token` exchange with 25-minute caching, 401 refresh, 429 exponential backoff, and optional separate Camera Audio API key.
 
-## Supported Resources & Data Sources
+## Built to Stay Current with Verkada Command Updates
 
-### Resources (CRUD)
-| Resource | Verkada v2 API | Description |
-|---|---|---|
-| `verkada_user` | `/v2/core/users` | Organization core users |
-| `verkada_access_user` | `/v2/access/users/{id}` | BLE unlock, keypad entry code (PIN), start/end dates |
-| `verkada_access_group` | `/v2/access/access_groups` | Access groups and member user IDs |
-| `verkada_access_level` | `/v2/access/access_levels` | Access levels (sites, doors, groups, weekly schedule events) |
-| `verkada_exception_calendar` | `/v2/access/exception_calendars` | Door exception calendars & recurring holidays |
-| `verkada_helix_event_type` | `/v2/cameras/helix/event_types` | Verkada Helix custom video-tagging event schemas |
-| `verkada_lpr_license_plate_of_interest` | `/v2/cameras/lpr/license_plates_of_interest` | LPR watch-list plates |
-| `verkada_camera_cloud_backup` | `/v2/cameras/{id}/cloud_backup/settings` | Per-camera cloud backup schedule & quality |
-| `verkada_camera_audio` | `/v2/cameras/{id}/audio` | Per-camera audio recording toggle (requires `audio_api_key`) |
-| `verkada_camera_mqtt_config` | `/v2/analytics/cameras/{id}/mqtt_configs` | Per-camera Object Position MQTT broker config |
-| `verkada_guest_deny_list` | `/v2/guest/deny_lists` | Org-wide or site-scoped Guest deny list |
+Verkada frequently adds new Command API endpoints and fields. Rather than requiring manual per-endpoint releases before you can use a new API, this provider combines **three layers**:
 
-### Data Sources (Read-Only Inventory)
-- `verkada_camera_sites`
-- `verkada_cameras`
-- `verkada_access_doors`
-- `verkada_guest_sites`
-- `verkada_environment_sensors`
-- `verkada_viewing_stations`
+1. **Broad Typed Coverage**: **22 typed CRUD resources**, **23 typed inventory data sources**, and **3 provider-defined HCL functions** covering Core Users, Access Control, Cameras, LPR, People, Helix, Guest, Environment Sensors, and Viewing Stations.
+2. **Day-0 Generic Escape Hatch (`verkada_api_resource` & `data "verkada_api_request"`)**: Manage or query **any new Verkada Command API endpoint on the day Verkada launches it** — with automatic `/token` auth, cursor pagination (`paginate = true`), JSON drift detection, and `response_export_values` — without waiting for a provider update.
+3. **Automated OpenAPI Spec Sync (`cmd/verkada-gen` + `.github/workflows/api-sync.yml`)**: Crawls `https://apidocs.verkada.com/llms.txt` weekly (or on demand via `make sync-api`), updates [`openapi/verkada-catalog.json`](openapi/verkada-catalog.json), [`openapi/COVERAGE.md`](openapi/COVERAGE.md), and `internal/client/catalog_gen.go`, and automatically opens a PR whenever Verkada ships new endpoints or schema changes.
 
-## Usage
+## Supported Resources (23)
+
+| Category | Resources |
+|---|---|
+| **Generic / Day-0 (Any Endpoint)** | `verkada_api_resource` |
+| **Core & Access Users / Credentials** | `verkada_user`, `verkada_access_user`, `verkada_access_card`, `verkada_access_license_plate`, `verkada_access_mfa_code`, `verkada_access_qr_code` |
+| **Access Groups, Levels & Schedules** | `verkada_access_group`, `verkada_access_level`, `verkada_access_schedule_event`, `verkada_exception_calendar`, `verkada_exception_calendar_exception`, `verkada_access_scenario_state` |
+| **Cameras, Helix, LPR & People** | `verkada_helix_event_type`, `verkada_helix_event`, `verkada_lpr_license_plate_of_interest`, `verkada_person_of_interest`, `verkada_camera_cloud_backup`, `verkada_camera_audio`, `verkada_camera_mqtt_config` |
+| **Guest** | `verkada_guest_deny_list`, `verkada_guest_approved_list_member`, `verkada_guest_event` |
+
+## Supported Data Sources (24)
+
+- **Generic / Day-0**: `verkada_api_request` (supports any GET/POST endpoint + automatic cursor pagination)
+- **Inventory & Config**: `verkada_camera_sites`, `verkada_cameras`, `verkada_camera_ptz_presets`, `verkada_occupancy_trends_cameras`, `verkada_operational_dashboards`, `verkada_access_doors`, `verkada_access_users`, `verkada_access_groups`, `verkada_access_levels`, `verkada_exception_calendars`, `verkada_access_scenarios`, `verkada_helix_event_types`, `verkada_lpr_plates_of_interest`, `verkada_lpr_zones`, `verkada_persons_of_interest`, `verkada_people_lists`, `verkada_smart_lists`, `verkada_guest_sites`, `verkada_guest_types`, `verkada_guest_hosts`, `verkada_guest_approved_lists`, `verkada_environment_sensors`, `verkada_viewing_stations`
+
+## Provider-Defined HCL Functions (Terraform 1.8+)
+
+- `provider::verkada::region_url(region)` — maps `us`, `us-oh`, `eu`, `au`, `gov` → official Verkada API URL
+- `provider::verkada::map_id(source_id, id_map)` — maps a single source org UUID to a target org UUID
+- `provider::verkada::map_ids(source_ids, id_map)` — maps a list of source UUIDs to target UUIDs, omitting unmapped entries
+
+## Day-0 Example (Using a Brand-New Verkada Endpoint Immediately)
 
 ```hcl
-terraform {
-  required_version = ">= 1.5.0"
+resource "verkada_api_resource" "new_feature" {
+  path          = "/v2/new_product/policies"
+  create_method = "POST"
+  read_path     = "/v2/new_product/policies/{id}"
+  update_method = "PATCH"
+  delete_method = "DELETE"
+  id_attribute  = "policy_id"
 
-  required_providers {
-    verkada = {
-      source  = "taromurata/verkada"
-      version = "~> 0.1"
-    }
+  body = jsonencode({
+    name    = "HQ Policy"
+    enabled = true
+  })
+
+  response_export_values = {
+    policy_id = "policy_id"
   }
 }
 
-provider "verkada" {
-  # Or export VERKADA_API_KEY / VERKADA_REGION / VERKADA_AUDIO_API_KEY
-  region = "us" # us, us-oh, eu, au, gov
-}
-
-resource "verkada_helix_event_type" "pos_sale" {
-  name = "pos_transaction"
-  event_schema = {
-    register_id = "string"
-    total_usd   = "float"
-    flagged     = "boolean"
-  }
+data "verkada_api_request" "events" {
+  path     = "/v2/events"
+  paginate = true
 }
 ```
 
-## Local Development
+## Local Development & OpenAPI Sync
 
 ```bash
 # Build local provider binary
 make build
 
-# Run unit and integration tests (uses local mock Verkada API + terraform CLI)
+# Run full lifecycle & generic API tests
 make test
-```
 
-To test the local binary with Terraform before publishing to the Registry, create a `~/.terraformrc` (or set `TF_CLI_CONFIG_FILE`):
-
-```hcl
-provider_installation {
-  dev_overrides {
-    "registry.terraform.io/taromurata/verkada" = "/absolute/path/to/terraform-provider-verkada"
-  }
-  direct {}
-}
+# Re-sync OpenAPI catalog & coverage report from apidocs.verkada.com/llms.txt
+make sync-api
 ```
 
 ## Publishing to the HashiCorp Terraform Registry
 
-This repository is pre-configured for official Terraform Registry Community Provider publishing (`.goreleaser.yml`, `terraform-registry-manifest.json`, `.github/workflows/release.yml`, `docs/`):
-
-1. **Create a public GitHub repository** named `taromurata/terraform-provider-verkada` and push this repo:
-   ```bash
-   git remote add origin git@github.com:taromurata/terraform-provider-verkada.git
-   git push -u origin main
-   ```
-2. **Generate a GPG signing key** (RSA 4096):
-   ```bash
-   gpg --full-generate-key
-   gpg --armor --export <KEY_ID>              # Upload this public key to Terraform Registry
-   gpg --armor --export-secret-keys <KEY_ID>  # Add as GitHub secret GPG_PRIVATE_KEY
-   ```
-3. **Add GitHub Repository Secrets** (`Settings -> Secrets and variables -> Actions`):
-   - `GPG_PRIVATE_KEY`: ASCII-armored private key
-   - `PASSPHRASE`: GPG key passphrase
-4. **Register on HashiCorp Terraform Registry**:
-   - Sign in to https://registry.terraform.io with GitHub (`taromurata`).
-   - Add your GPG Public Key under **User Settings -> Signing Keys**.
-   - Click **Publish -> Provider** and select `taromurata/terraform-provider-verkada`.
-5. **Tag and push your first release**:
+1. Push this repo to `github.com/taromurata/terraform-provider-verkada`.
+2. Generate a GPG RSA-4096 signing key; upload the public key to https://registry.terraform.io (**User Settings → Signing Keys**) and add `GPG_PRIVATE_KEY` + `PASSPHRASE` to GitHub Actions secrets.
+3. Click **Publish → Provider** on Terraform Registry and select `taromurata/terraform-provider-verkada`.
+4. Tag and push `v0.1.0`:
    ```bash
    git tag v0.1.0
    git push origin v0.1.0
    ```
-   GitHub Actions runs GoReleaser, signs `SHA256SUMS`, uploads all platform binaries + `terraform-registry-manifest.json`, and Terraform Registry automatically indexes `taromurata/verkada` `v0.1.0`.
+   GitHub Actions runs GoReleaser, signs `SHA256SUMS`, uploads multi-platform binaries + `terraform-registry-manifest.json`, and Terraform Registry automatically publishes `taromurata/verkada`.

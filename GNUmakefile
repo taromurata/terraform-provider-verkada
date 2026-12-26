@@ -5,7 +5,7 @@ BINARY=terraform-provider-${NAME}
 VERSION=0.1.0
 OS_ARCH=$(shell go env GOOS)_$(shell go env GOARCH)
 
-.PHONY: default build install test fmt vet clean
+.PHONY: default build install test fmt vet sync-api clean
 
 default: build
 
@@ -18,6 +18,10 @@ install: build
 
 test:
 	go test -v -race ./...
+
+sync-api:
+	go run ./cmd/verkada-gen -out .
+	gofmt -s -w internal/client/catalog_gen.go
 
 fmt:
 	gofmt -s -w .

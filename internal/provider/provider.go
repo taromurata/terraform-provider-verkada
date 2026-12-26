@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
+	"github.com/hashicorp/terraform-plugin-framework/function"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -13,7 +14,10 @@ import (
 	verkada "github.com/taromurata/terraform-provider-verkada/internal/client"
 )
 
-var _ provider.Provider = &VerkadaProvider{}
+var (
+	_ provider.Provider              = &VerkadaProvider{}
+	_ provider.ProviderWithFunctions = &VerkadaProvider{}
+)
 
 type VerkadaProvider struct {
 	version string
@@ -39,7 +43,7 @@ func (p *VerkadaProvider) Metadata(_ context.Context, _ provider.MetadataRequest
 
 func (p *VerkadaProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Terraform provider for managing Verkada Command organization configuration via the Verkada v2 Public API.",
+		Description: "Terraform provider for managing Verkada Command organization configuration via the Verkada v2 Public API, including Day-0 generic API resource/data-source escape hatches.",
 		Attributes: map[string]schema.Attribute{
 			"api_key": schema.StringAttribute{
 				Description: "Verkada Command API key (falls back to VERKADA_API_KEY env var).",
@@ -97,28 +101,74 @@ func (p *VerkadaProvider) Configure(ctx context.Context, req provider.ConfigureR
 
 func (p *VerkadaProvider) Resources(_ context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
+		// Core & Access Users + Credentials
 		NewUserResource,
 		NewAccessUserResource,
+		NewAccessCardResource,
+		NewAccessLicensePlateResource,
+		NewAccessMFACodeResource,
+		NewAccessQRCodeResource,
+		// Access Groups, Levels, Schedules, Calendars & Scenarios
 		NewAccessGroupResource,
 		NewAccessLevelResource,
+		NewAccessScheduleEventResource,
 		NewExceptionCalendarResource,
+		NewCalendarExceptionResource,
+		NewAccessScenarioStateResource,
+		// Cameras, LPR, People & Helix
 		NewHelixEventTypeResource,
+		NewHelixEventResource,
 		NewLPRPlateResource,
+		NewPersonOfInterestResource,
 		NewCameraCloudBackupResource,
 		NewCameraAudioResource,
 		NewCameraMQTTConfigResource,
+		// Guest
 		NewGuestDenyListResource,
+		NewGuestApprovedListMemberResource,
+		NewGuestEventResource,
+		// Day-0 Generic Escape-Hatch for ANY future Verkada API endpoint
+		NewAPIGenericResource,
 	}
 }
 
 func (p *VerkadaProvider) DataSources(_ context.Context) []func() datasource.DataSource {
 	return []func() datasource.DataSource{
+		// Core Inventory
 		NewCameraSitesDataSource,
 		NewCamerasDataSource,
 		NewAccessDoorsDataSource,
 		NewGuestSitesDataSource,
 		NewEnvironmentSensorsDataSource,
 		NewViewingStationsDataSource,
+		// Extended Inventory & Configuration Reads
+		NewAccessUsersDataSource,
+		NewAccessGroupsDataSource,
+		NewAccessLevelsDataSource,
+		NewExceptionCalendarsDataSource,
+		NewAccessScenariosDataSource,
+		NewHelixEventTypesDataSource,
+		NewLPRPlatesOfInterestDataSource,
+		NewLPRZonesDataSource,
+		NewPersonsOfInterestDataSource,
+		NewPeopleListsDataSource,
+		NewSmartListsDataSource,
+		NewCameraPTZPresetsDataSource,
+		NewOccupancyTrendsCamerasDataSource,
+		NewOperationalDashboardsDataSource,
+		NewGuestTypesDataSource,
+		NewGuestHostsDataSource,
+		NewGuestApprovedListsDataSource,
+		// Day-0 Generic Escape-Hatch for ANY future Verkada GET/POST read endpoint
+		NewAPIGenericDataSource,
+	}
+}
+
+func (p *VerkadaProvider) Functions(_ context.Context) []func() function.Function {
+	return []func() function.Function{
+		NewRegionURLFunction,
+		NewMapIDFunction,
+		NewMapIDsFunction,
 	}
 }
 
