@@ -1,0 +1,19 @@
+# Binaries
+terraform-provider-verkada
+terraform-provider-verkada_*
+dist/
+
+# Terraform local files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# OS / Editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
