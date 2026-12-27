@@ -4,7 +4,9 @@
 
 Community Terraform provider for managing **Verkada Command** organization configuration as code via the official Verkada Command v2 Public API (`apidocs.verkada.com`).
 
-- **Terraform Registry source**: `taromurata/verkada` (`registry.terraform.io/taromurata/verkada`)
+> **Note:** This provider is **not yet published to the HashiCorp Terraform Registry**. To use it today, build and install it locally from source (see [Local Installation & Usage](#local-installation--usage) below).
+
+- **Provider address (local)**: `taromurata/verkada` (`registry.terraform.io/taromurata/verkada`)
 - **Plugin Protocol**: Terraform Plugin Framework (Protocol v6)
 - **Authentication**: Automatic `POST /token` exchange with 25-minute caching, 401 refresh, 429 exponential backoff, and optional separate Camera Audio API key.
 
@@ -64,11 +66,67 @@ data "verkada_api_request" "events" {
 }
 ```
 
+## Local Installation & Usage
+
+Because this provider is not yet available on the Terraform Registry, `terraform init` cannot download it automatically. Build and install it locally first using one of the options below.
+
+### Prerequisites
+
+- Go (see `go.mod`)
+- Terraform 1.5+ (Terraform 1.8+ for provider-defined HCL functions)
+
+### Option 1: Install to Local Terraform Plugin Directory (Recommended)
+
+```bash
+git clone https://github.com/taromurata/terraform-provider-verkada.git
+cd terraform-provider-verkada
+make install
+```
+
+This builds `terraform-provider-verkada` and installs it to `~/.terraform.d/plugins/registry.terraform.io/taromurata/verkada/0.1.0/<os>_<arch>/`.
+
+Then reference the provider in your Terraform configuration and run `terraform init`:
+
+```hcl
+terraform {
+  required_providers {
+    verkada = {
+      source  = "taromurata/verkada"
+      version = "0.1.0"
+    }
+  }
+}
+
+provider "verkada" {
+  # Recommended: supply via VERKADA_API_KEY environment variable
+  region = "us"
+}
+```
+
+### Option 2: Use `dev_overrides` (Provider Development)
+
+For local development without reinstalling on every change, run `make build` and add a `dev_overrides` block to `~/.terraformrc`:
+
+```hcl
+provider_installation {
+  dev_overrides {
+    "registry.terraform.io/taromurata/verkada" = "/path/to/terraform-provider-verkada"
+  }
+
+  direct {}
+}
+```
+
+With `dev_overrides` configured, skip `terraform init` and run `terraform plan` / `terraform apply` directly.
+
 ## Local Development & OpenAPI Sync
 
 ```bash
 # Build local provider binary
 make build
+
+# Build and install to ~/.terraform.d/plugins
+make install
 
 # Run full lifecycle & generic API tests
 make test
@@ -78,6 +136,8 @@ make sync-api
 ```
 
 ## Publishing to the HashiCorp Terraform Registry
+
+Maintainer steps for publishing a future release to the Terraform Registry:
 
 1. Push this repo to `github.com/taromurata/terraform-provider-verkada`.
 2. Generate a GPG RSA-4096 signing key; upload the public key to https://registry.terraform.io (**User Settings → Signing Keys**) and add `GPG_PRIVATE_KEY` + `PASSPHRASE` to GitHub Actions secrets.
